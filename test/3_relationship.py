@@ -6,8 +6,9 @@ import xarray as xr
 D_SHP = {'xmin':-74.0,'xmax':-68.0,'ymin':-18.5,'ymax':-12.0}   # Domain in Southern Highlands of Peru (SHP)
 
 ###=== Load the PISCO precipitation dataset
-# Source: Llauca, Harold. 2023. “Gridded Hydro-Meteorological Data for Peru.” June 4, 2023. https://hllauca.github.io/posts/2023-06-04-quarto-blogs/.
-pisco_pdaily = xr.open_dataset('pisco_dpr_v2.1.nc', decode_times = False).rename({'z':'time','variable':'Prec'})['Prec']
+# Source (original): Aybar et al 2020. https://iridl.ldeo.columbia.edu/SOURCES/.SENAMHI/.HSR/.PISCO/.Prec/.v2p1/
+# Source (copy of original): Llauca, Harold. 2023. “Gridded Hydro-Meteorological Data for Peru.” June 4, 2023. https://hllauca.github.io/posts/2023-06-04-quarto-blogs/.
+pisco_pdaily = xr.open_dataset('data/pisco_dpr_v2.1.nc', decode_times = False).rename({'z':'time','variable':'Prec'})['Prec']
 pisco_pdaily['time'] = pd.date_range('1981-01-01', '2016-12-31', freq = 'd')
 
 pisco_pdaily = pisco_pdaily.sel(latitude  = slice(D_SHP['ymax'],D_SHP['ymin']),     # filter by domain and time
@@ -27,7 +28,7 @@ pisco_qdaily = pisco_qdaily.sel(comid = comids_shp.index).to_dataframe()['qr'].u
 pisco_qdaily = pisco_qdaily.loc[pisco_qdaily.index.month.isin([11,12,1,2,3,4])].loc['1981-11':'2020-04-30']     # filter by time
 
 ###=== Load BH index and filter by time
-BH_index = pd.read_csv('_.csv', index_col = 0, parse_dates = True).loc['1981-11':'2020-04-30']    # load the BH index
+BH_index = pd.read_csv('data/BH_index.csv', index_col = 0, parse_dates = True).loc['1981-11':'2020-04-30']    # load the BH index
 
 ###=== Calculate the Spearman correlation
 from scipy.stats import spearmanr, false_discovery_control

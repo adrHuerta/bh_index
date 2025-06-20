@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-idx = pd.read_excel('BH_validation.xlsx', sheet_name = 'Final', index_col = [0], parse_dates = True).round(2)
+idx = pd.read_excel('data/BH_validation.xlsx', sheet_name = 'Final', index_col = [0], parse_dates = True).round(2)
 types = idx['ENSO_drought']; idx = idx.drop(['ENSO_drought'], axis = 1).astype(np.float32)
 
 idx_detect = idx.where(idx.isna(), 1).fillna(0)[['x_GK2018','x_S2021','x_P2019r','x_P2019s','x_BHindex','x']].copy()

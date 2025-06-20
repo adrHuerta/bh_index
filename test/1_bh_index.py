@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-exec(open("bh_index.py").read())
+exec(open("src/bh_index.py").read())
 
 ###===== 0. Load the data
 # BH_ClimaPosition.txt: BH position (latitude, longitude) in the monthly climatology of the non-divergent component of the wind at 200 hPa
@@ -88,3 +88,6 @@ for dt in t.unique():
     BH_daily.loc[dt,'longitude'] = x_dt
     BH_daily.loc[dt,'latitude'] = y_dt
     # BH_daily.loc[dt,'altitude'] = z_dt
+
+BH_daily.to_csv("data/BH_index.csv")
+
