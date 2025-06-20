@@ -1,5 +1,7 @@
 import numpy as np, xarray as xr
 from windspharm.standard import VectorWind
+# Note: windspharm requires a Conda environment for installation.
+#       conda install -c conda-forge windspharm
 
 ###===== 1. Calculate the non-divergent component of the wind by Helmholtz decomposition
 
@@ -21,4 +23,4 @@ data_ndc = data_ndc.transpose('time','latitude','longitude')    # return to the 
 
 ###===== 2. Resample to daily data
 data_final = data_ndc.resample({'time':'1D'}).mean()
-data_final.to_netcdf('Repository/uv_preprocessed.nc')  # export data
+# data_final.to_netcdf('Repository/uv_preprocessed.nc')  # export data

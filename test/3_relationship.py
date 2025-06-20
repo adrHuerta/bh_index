@@ -4,6 +4,10 @@ import geopandas as gpd
 import xarray as xr
 
 D_SHP = {'xmin':-74.0,'xmax':-68.0,'ymin':-18.5,'ymax':-12.0}   # Domain in Southern Highlands of Peru (SHP)
+ref_period = ['2011-11-01','2016-04-30']                        # reference period for the correlation analysis
+
+###=== Load BH index and filter by time
+BH_index = pd.read_csv('data/BHidx_sample.txt', sep='\t', index_col = 0, parse_dates = True)    # load the BH index
 
 ###=== Load the PISCO precipitation dataset
 # Source (original): Aybar et al 2020. https://iridl.ldeo.columbia.edu/SOURCES/.SENAMHI/.HSR/.PISCO/.Prec/.v2p1/
@@ -13,7 +17,7 @@ pisco_pdaily['time'] = pd.date_range('1981-01-01', '2016-12-31', freq = 'd')
 
 pisco_pdaily = pisco_pdaily.sel(latitude  = slice(D_SHP['ymax'],D_SHP['ymin']),     # filter by domain and time
                                 longitude = slice(D_SHP['xmin'],D_SHP['xmax']),
-                                time = pisco_pdaily.time.dt.month.isin([11,12,1,2,3,4])).loc['1981-11':'2016-04-30']
+                                time = pisco_pdaily.time.dt.month.isin([11,12,1,2,3,4]))
 
 ###=== Load the PISCO streamflow dataset
 # Source: Llauca, H. (2025). The PISCO_HyD_ARNOVIC (v1.0) product, HydroShare, http://www.hydroshare.org/resource/f723d6c762ca45b6936dd9489bc44842
@@ -25,16 +29,11 @@ comids_shp = comids_shp[~comids_shp.is_empty & ~comids.order_.isin([1])]    # re
 # then, load the streamflow dataset and select comids in SHP
 pisco_qdaily = xr.open_dataset('PISCO_HyD_ARNOVIC_v1.0.nc', decode_times = True)['qr']
 pisco_qdaily = pisco_qdaily.sel(comid = comids_shp.index).to_dataframe()['qr'].unstack()    # convert to DataFrame
-pisco_qdaily = pisco_qdaily.loc[pisco_qdaily.index.month.isin([11,12,1,2,3,4])].loc['1981-11':'2020-04-30']     # filter by time
-
-###=== Load BH index and filter by time
-BH_index = pd.read_csv('data/BH_index.csv', index_col = 0, parse_dates = True).loc['1981-11':'2020-04-30']    # load the BH index
+pisco_qdaily = pisco_qdaily.loc[pisco_qdaily.index.month.isin([11,12,1,2,3,4])]             # filter by time
 
 ###=== Calculate the Spearman correlation
-from scipy.stats import spearmanr, false_discovery_control
-
 # In the periods NDJFMA and DJF
-ref_period = ['1981-11','2016-04']    # reference period for the correlation analysis
+from scipy.stats import spearmanr, false_discovery_control
 
 ### Precipitation
 data_xr = pisco_pdaily.sel(time = slice(*ref_period)).copy()    # filter data by reference period
@@ -56,7 +55,7 @@ corr_daily = xr.Dataset(data_vars = {'x_rho':(['season','lag','latitude','longit
 
 for idx in ['x','y','z']:       # Loop through the variables: x (longitude), y (latitude), z (altitude)
     for m,m_ in zip(['NDJFMA','DJF'],[[11,12,1,2,3,4],[12,1,2]]):   # Loop through the seasons
-        for lag in [0,1,2,3]:                                       # Loop through the lags
+        for lag in [0,1,2,3]:                                       # Loop through the lag-days
             data   = data_xr.sel(time = data_xr['time'].dt.month.isin(m_))
             indice = bh_idx.shift(-lag)[bh_idx.index.month.isin(m_)].loc[slice(*ref_period), idx] # Add lag
             if (m == 4) & (lag != 0):  indice[indice.index[(indice.index.month == 4) & (indice.index.day.isin(np.arange(30-lag+1,30+1)))]] = np.nan
@@ -76,8 +75,6 @@ for idx in ['x','y','z']:       # Loop through the variables: x (longitude), y (
 # corr_daily.to_netcdf('corr_pdaily.nc')    # Export
 
 ### Streamflow
-ref_period = ['1981-11','2020-04']
-
 bh_df = BH_index.loc[slice(*ref_period)].copy()
 corr_q = gpd.GeoDataFrame(index = comids_shp.index, geometry = comids_shp, crs = 'epsg:4326')
 

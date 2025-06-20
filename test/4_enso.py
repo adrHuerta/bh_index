@@ -7,7 +7,7 @@ from scipy.stats import median_test, false_discovery_control
 exec(open("src/bh_index.py").read())
 
 # load the BH index
-BH_idx = pd.read_csv('data/BH_index.csv', index_col = 0, parse_dates = True).loc['1981-11':'2016-04-30']
+BH_idx = pd.read_csv('data/BHidx_sample.csv', sep='\t', index_col = 0, parse_dates = True)
 
 EN_D  = [1983, 1987, 1992, 2016]     # Years of ENSO-droughts
 EN_ND = [1988, 1995, 1998, 2003, 2005, 2007, 2010, 2015]

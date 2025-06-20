@@ -89,5 +89,4 @@ for dt in t.unique():
     BH_daily.loc[dt,'latitude'] = y_dt
     # BH_daily.loc[dt,'altitude'] = z_dt
 
-BH_daily.to_csv("data/BH_index.csv")
-
+BH_daily.to_csv("data/bh_index.csv", sep='\t')  # Export
