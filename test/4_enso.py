@@ -7,7 +7,7 @@ from scipy.stats import median_test, false_discovery_control
 exec(open("src/bh_index.py").read())
 
 # load the BH index
-BH_idx = pd.read_csv('data/BHidx_sample.csv', sep='\t', index_col = 0, parse_dates = True)
+BH_idx = pd.read_csv('data/BHidx_sample.txt', sep='\t', index_col = 0, parse_dates = True)    # load the BH index
 
 EN_D  = [1983, 1987, 1992, 2016]     # Years of ENSO-droughts
 EN_ND = [1988, 1995, 1998, 2003, 2005, 2007, 2010, 2015]
@@ -100,4 +100,4 @@ Ax[0].set_ylim(-6,7.5); Ax[1].set_ylim(-2,4); Ax[2].set_ylim(-30,50)
 Ax[0].legend(bbox_to_anchor=(0.5, 1.25), loc='upper center', borderaxespad=0., ncols = 4); Ax[0].set_xlabel('')
 Ax[2].set_xticklabels(['','Nov','Dec','Jan','Feb','Mar','Apr'])
 
-# fig.savefig('ENSO_droughts_median_difference.png',transparent = False, pad_inches = 0.02, dpi = 500, bbox_inches = 'tight')
+# fig.savefig('data/ENSO_droughts_median_difference.png',transparent = False, pad_inches = 0.02, dpi = 500, bbox_inches = 'tight')
