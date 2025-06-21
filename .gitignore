@@ -1,3 +1,5 @@
 # Experimental code
 test.ipynb
 /venv
+/.conda
+/$HOME
