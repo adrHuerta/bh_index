@@ -59,3 +59,12 @@ x_P2019r:        0.48
 x_P2019s:        0.62
 x_BHindex:       0.7
 """
+
+from sklearn.metrics import matthews_corrcoef
+print('Matthews correlation coefficient:')
+print('x_GK2018:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_GK2018), 2) )
+print('x_S2021:\t',     np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_S2021), 2) )
+print('x_P2019r:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_P2019r), 2) )
+print('x_P2019s:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_P2019s), 2) )
+print('x_BHindex:\t',   np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_BHindex), 2),'\n')
+# best in mcc
