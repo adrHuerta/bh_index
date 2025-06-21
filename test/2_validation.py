@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 idx = pd.read_excel('data/BH_validation.xlsx', sheet_name = 'Final', index_col = [0], parse_dates = True).round(2)
-types = idx['ENSO_drought']; idx = idx.drop(['ENSO_drought'], axis = 1).astype(np.float32)
+idx = idx.drop(['ENSO_drought'], axis = 1).astype(np.float32)
 
 idx_detect = idx.where(idx.isna(), 1).fillna(0)[['x_GK2018','x_S2021','x_P2019r','x_P2019s','x_BHindex','x']].copy()
 
@@ -15,7 +15,7 @@ metric['mae_x'] = error_x.abs().mean().values; metric['bias_x'] = error_x.mean()
 metric['mae_y'] = error_y.abs().mean().values; metric['bias_y'] = error_y.mean().values; metric['rho_y'] = idx_y.corrwith(idx['y'], method='spearman').values
 
 print('Metrics:')
-print(metric.round(2))
+print(metric.round(2), '\n')
 
 """
          mae_x  bias_x  rho_x  mae_y  bias_y  rho_y
@@ -27,6 +27,22 @@ BHindex   1.28   -0.03   0.90   0.49    0.15   0.97
 """
 
 ## Categorical validation
+from sklearn.metrics import matthews_corrcoef
+print('Matthews correlation coefficient:')
+print('x_GK2018:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_GK2018), 2) )
+print('x_S2021:\t',     np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_S2021), 2) )
+print('x_P2019r:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_P2019r), 2) )
+print('x_P2019s:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_P2019s), 2) )
+print('x_BHindex:\t',   np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_BHindex), 2),'\n')
+""" Best metrics
+Matthews Correlation Coeficient:
+x_GK2018:        0.5
+x_S2021:         0.58
+x_P2019r:        0.48
+x_P2019s:        0.62
+x_BHindex:       0.7
+"""
+
 from sklearn.metrics import f1_score
 print('F1 Score:')
 print('x_GK2018:\t',    np.round( f1_score(idx_detect.x, idx_detect.x_GK2018,   pos_label = 0), 2) )
@@ -59,12 +75,3 @@ x_P2019r:        0.48
 x_P2019s:        0.62
 x_BHindex:       0.7
 """
-
-from sklearn.metrics import matthews_corrcoef
-print('Matthews correlation coefficient:')
-print('x_GK2018:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_GK2018), 2) )
-print('x_S2021:\t',     np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_S2021), 2) )
-print('x_P2019r:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_P2019r), 2) )
-print('x_P2019s:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_P2019s), 2) )
-print('x_BHindex:\t',   np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_BHindex), 2),'\n')
-# best in mcc

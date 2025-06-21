@@ -4,7 +4,7 @@ The Bolivian High (BH) is an upper-tropospheric anticyclonic circulation associa
 
 ## Code
 
-**`bh_index`** contains Python scripts that implement the BH Index algorithm, which automatically tracks the position of the Bolivian High (BH) in terms of latitude, longitude, and altitude. The `test/` directory provides scripts with a step-by-step guide to analyze the relationship between the BH position and:
+**`bh_index`** contains Python scripts that implement the BH Index algorithm, which automatically tracks the daily position of the Bolivian High (BH) in terms of latitude, longitude, and altitude. The `test/` directory provides scripts with a step-by-step guide to analyze the relationship between the BH position and:
 
 - Precipitation (gridded data), and
 - Streamflow (vector-based data linked to river segments from shapefiles).
