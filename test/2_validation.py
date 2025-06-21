@@ -36,11 +36,11 @@ print('x_P2019s:\t',    np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_P
 print('x_BHindex:\t',   np.round( matthews_corrcoef(idx_detect.x, idx_detect.x_BHindex), 2),'\n')
 """ Best metrics
 Matthews Correlation Coeficient:
-x_GK2018:        0.5
-x_S2021:         0.58
-x_P2019r:        0.48
-x_P2019s:        0.62
-x_BHindex:       0.7
+x_GK2018:        0.0
+x_S2021:         0.09
+x_P2019r:        -0.04
+x_P2019s:        0.14
+x_BHindex:       0.51
 """
 
 from sklearn.metrics import f1_score
