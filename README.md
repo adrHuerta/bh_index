@@ -15,7 +15,7 @@ Some sample data is provided to run the code, but additional data is also needed
 
 ## Reference
 
-Campos, K., Huerta. A., Suarez-Sotelo, L., Pinheiro, H., & Lavado-Casimiro, W. (2025). Position of the Bolivian High system: climatology and its relationship with precipitation and streamflow in the southern highlands of Peru. Submitted to Climate Dynamics.
+Campos, K., Huerta. A., Suarez-Sotelo, L., Pinheiro, H., Gilliland, J., Espinoza, J-C., & Lavado-Casimiro, W. (2027). Position of the Bolivian High system: variability and its hydroclimatic influence in the southern highlands of Peru. Submitted to Climate Dynamics.
 
 ## Acknowledgements
 
